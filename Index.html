@@ -66,8 +66,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:13.5px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-height:100vh;font-feature-settings:'ss01','cv11','tnum'}
-  .app{display:grid;grid-template-columns:248px 1fr;min-height:100vh;align-items:start}
-  .wrap{max-width:none;margin:0 auto;padding:22px 32px 96px;width:100%}
+  .app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh;align-items:start;max-width:100vw}
+  .wrap{max-width:none;margin:0 auto;padding:22px 32px 96px;width:100%;min-width:0}
   @media (max-width:900px){ .app{grid-template-columns:1fr} .sidebar{position:sticky;top:0;height:auto;flex-direction:row;overflow-x:auto} .sidebar .side-nav{flex-direction:row;flex:1} .sidebar .side-foot{display:none} }
   ::selection{background:var(--accent-soft);color:var(--accent-deep)}
   *::-webkit-scrollbar{height:10px;width:10px}
@@ -265,8 +265,14 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   body.sap{background:
     radial-gradient(1200px 600px at 100% -5%, rgba(67,56,202,.05), transparent 60%),
     var(--paper);}
-  .wrap{max-width:none;width:100%;padding:26px 48px 110px}
+  .wrap{max-width:none;width:100%;padding:26px 48px 110px;min-width:0}
   @media (max-width:1200px){.wrap{padding:24px 28px 96px}}
+  /* Containment guards so wide result tables scroll inside their box
+     instead of stretching the whole page off-screen. */
+  html,body{max-width:100%;overflow-x:hidden}
+  .panel,.uploader-box,.view,.exp-options,.recon,#result-tabs,#tab-body{min-width:0;max-width:100%}
+  .tablewrap{overflow-x:auto;max-width:100%}
+  .tablewrap table{min-width:max-content}
 
   svg.i{width:1em;height:1em;stroke:currentColor;stroke-width:1.7;fill:none;
     stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.14em;display:inline-block}
@@ -569,33 +575,46 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   .selftest-explain p:last-child{margin-bottom:0;}
   .selftest-explain b{color:var(--ink);font-weight:600;}
 
-  /* --- Export options selector --- */
+  /* --- Export options selector (organized two-column card) --- */
   .exp-options{background:linear-gradient(180deg,#fff,var(--panel-2));border:1px solid var(--line);
-    border-radius:12px;padding:16px 18px;margin:14px 0;}
-  .exp-options h4{margin:0 0 4px;font-size:13.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink);
+    border-radius:14px;padding:0;margin:14px 0;overflow:hidden;}
+  .exp-head{padding:15px 18px 13px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,var(--accent-tint),#fff);}
+  .exp-options h4{margin:0 0 3px;font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--ink);
     display:flex;align-items:center;gap:8px;}
-  .exp-options h4 svg.i{width:15px;height:15px;color:var(--accent);}
-  .exp-options .exp-hint{font-size:11.8px;color:var(--ink-mute);margin:0 0 14px;line-height:1.5;}
-  .exp-grp{margin-bottom:14px;}
-  .exp-grp:last-of-type{margin-bottom:0;}
-  .exp-grp-lab{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;
+  .exp-options h4 svg.i{width:16px;height:16px;color:var(--accent);}
+  .exp-options .exp-hint{font-size:11.8px;color:var(--ink-soft);margin:0;line-height:1.5;}
+  .exp-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;}
+  @media (max-width:900px){ .exp-body{grid-template-columns:1fr;} }
+  .exp-controls{padding:16px 18px;display:flex;flex-direction:column;gap:15px;min-width:0;}
+  .exp-side{padding:16px 18px;border-left:1px solid var(--line);background:var(--panel-2);
+    display:flex;flex-direction:column;gap:12px;}
+  @media (max-width:900px){ .exp-side{border-left:none;border-top:1px solid var(--line);} }
+  .exp-grp{margin:0;}
+  .exp-grp-lab{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;
     color:var(--ink-mute);margin-bottom:8px;}
-  .seg{display:inline-flex;background:var(--panel-2);border:1px solid var(--line-strong);border-radius:10px;
-    padding:3px;gap:2px;flex-wrap:wrap;}
+  .exp-fac select{width:100%;padding:9px 11px;border:1px solid var(--line-strong);border-radius:9px;
+    font-size:12.5px;color:var(--ink);background:#fff;}
+  .exp-fac select:focus{outline:none;border-color:var(--accent);box-shadow:var(--ring);}
+  .seg{display:inline-flex;background:#fff;border:1px solid var(--line-strong);border-radius:10px;
+    padding:3px;gap:2px;flex-wrap:wrap;max-width:100%;}
   .seg button{background:transparent!important;border:none!important;box-shadow:none!important;color:var(--ink-soft)!important;
     font-size:12px;font-weight:500;padding:7px 13px;border-radius:8px;cursor:pointer;transition:.15s;letter-spacing:0;}
   .seg button:hover{color:var(--accent-deep)!important;}
   .seg button.on{background:var(--accent-grad)!important;color:#fff!important;box-shadow:var(--shadow-accent);}
-  .exp-split-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;}
+  .exp-split-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;}
   .exp-split-row label{font-size:12px;color:var(--ink-soft);display:flex;align-items:center;gap:7px;}
-  .exp-split-row input[type=number]{width:88px;padding:7px 10px;border:1px solid var(--line-strong);
+  .exp-split-row input[type=number]{width:82px;padding:7px 10px;border:1px solid var(--line-strong);
     border-radius:8px;font-family:var(--mono);font-size:12.5px;color:var(--ink);}
   .exp-split-row input[type=number]:focus{outline:none;border-color:var(--accent);box-shadow:var(--ring);}
-  .exp-preview{margin-top:12px;padding:11px 13px;background:var(--accent-tint);border:1px solid var(--accent-soft);
-    border-radius:9px;font-size:12px;color:var(--accent-deep);line-height:1.5;display:flex;gap:9px;align-items:flex-start;}
+  .exp-side-lab{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-mute);}
+  .exp-preview{padding:12px 13px;background:var(--accent-tint);border:1px solid var(--accent-soft);
+    border-radius:10px;font-size:12px;color:var(--accent-deep);line-height:1.5;display:flex;gap:9px;align-items:flex-start;}
   .exp-preview svg.i{width:15px;height:15px;flex:none;margin-top:1px;color:var(--accent);}
   .exp-preview b{font-weight:600;}
-  .exp-go{margin-top:14px;}
+  .exp-go{margin:0;}
+  .exp-go .btn-primary-lg{width:100%;justify-content:center;}
+  .exp-raw{padding:0 18px 16px;}
 
   /* --- Logics & examples panel --- */
   .logic-block{margin-bottom:26px;}
@@ -797,35 +816,45 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       <div class="uploader-title" id="uploader-title"><span data-ic="package"></span> WFX Uploader files (PO-mapped, by OC Factory)</div>
 
       <div class="exp-options" id="exp-builder">
-        <h4><span data-ic="download"></span> Build your download</h4>
-        <p class="exp-hint">Pick a factory and the options below, then press <b>Prepare download</b>. This drives the same trusted exports — it just lets you choose the scope and packaging in one place.</p>
-
-        <div class="exp-grp">
-          <div class="exp-grp-lab">Which lines to include</div>
-          <div class="seg" id="exp-scope" role="group" aria-label="Scope">
-            <button data-scope="matched" class="on">Matched only</button>
-            <button data-scope="parentsplit">Parent + Split</button>
-            <button data-scope="full">Full file (all lines)</button>
-          </div>
+        <div class="exp-head">
+          <h4><span data-ic="download"></span> Build your download</h4>
+          <p class="exp-hint">Pick a factory and your options, then press <b>Prepare download</b>. This drives the same trusted exports — it just brings the choices into one place.</p>
         </div>
-
-        <div class="exp-grp">
-          <div class="exp-grp-lab">How to package it</div>
-          <div class="seg" id="exp-pack" role="group" aria-label="Packaging">
-            <button data-pack="single" class="on">One single file</button>
-            <button data-pack="multi">Multiple files (a zip)</button>
+        <div class="exp-body">
+          <div class="exp-controls">
+            <div class="exp-grp exp-fac">
+              <div class="exp-grp-lab">OC Factory</div>
+              <select id="exp-factory"><option value="">— pick a factory —</option></select>
+            </div>
+            <div class="exp-grp">
+              <div class="exp-grp-lab">Which lines to include</div>
+              <div class="seg" id="exp-scope" role="group" aria-label="Scope">
+                <button data-scope="matched" class="on">Matched only</button>
+                <button data-scope="parentsplit">Parent + Split</button>
+                <button data-scope="full">Full file</button>
+              </div>
+            </div>
+            <div class="exp-grp">
+              <div class="exp-grp-lab">How to package it</div>
+              <div class="seg" id="exp-pack" role="group" aria-label="Packaging">
+                <button data-pack="single" class="on">One single file</button>
+                <button data-pack="multi">Multiple files (a zip)</button>
+              </div>
+              <div class="exp-split-row" id="exp-split-row" style="display:none">
+                <label id="exp-split-lab-wfx">Style-codes per file
+                  <input type="number" id="exp-split-n" min="1" max="500" value="20" title="Number of style-codes in each file">
+                </label>
+                <span class="hint" id="exp-split-note">The built-in split is 20 style-codes per file.</span>
+              </div>
+            </div>
           </div>
-          <div class="exp-split-row" id="exp-split-row" style="display:none">
-            <label id="exp-split-lab-wfx">Style-codes per file
-              <input type="number" id="exp-split-n" min="1" max="500" value="20" title="Number of style-codes in each file">
-            </label>
-            <span class="hint" id="exp-split-note">The built-in split is 20 style-codes per file.</span>
+          <div class="exp-side">
+            <div class="exp-side-lab">Summary</div>
+            <div class="exp-preview" id="exp-preview"><span data-ic="info"></span><span id="exp-preview-tx">Choose your options — a plain-language summary of exactly what you'll get shows here.</span></div>
+            <div class="exp-go">
+              <button id="exp-prepare" class="btn-primary-lg"><span data-ic="download"></span> Prepare download</button>
+            </div>
           </div>
-        </div>
-
-        <div class="exp-preview" id="exp-preview"><span data-ic="info"></span><span id="exp-preview-tx">Choose your options — a plain-language summary of exactly what you'll get will show here.</span></div>
-        <div class="exp-go">
-          <button id="exp-prepare" class="btn-primary-lg" style="width:auto;padding:11px 22px"><span data-ic="download"></span> Prepare download</button>
         </div>
       </div>
 
@@ -3969,11 +3998,21 @@ $('btn-clear-uploads').onclick=()=>{
         : {btn:'btn-export-uploader-wfx20', label:'Parent + Split — packaged as a .zip (20 style-codes per file)'};
     }
     function updatePreview(){
-      const fac=document.getElementById('uploader-factory');
+      const fac=document.getElementById('exp-factory');
       const facTxt = fac && fac.value ? (' for factory '+ (fac.options[fac.selectedIndex]?fac.options[fac.selectedIndex].text:fac.value)) : '';
       const r=resolve();
       const tx=document.getElementById('exp-preview-tx');
       if(tx) tx.innerHTML='You\u2019ll get: <b>'+r.label+'</b>'+facTxt+'. Only PO-mapped lines are included.';
+    }
+    // Mirror the engine's factory options into the builder dropdown, keep it in sync.
+    function syncFactoryOptions(){
+      const src=document.getElementById('uploader-factory');
+      const dst=document.getElementById('exp-factory');
+      if(!src||!dst) return;
+      const cur=dst.value;
+      dst.innerHTML=src.innerHTML;
+      if([...dst.options].some(o=>o.value===cur)) dst.value=cur;
+      updatePreview();
     }
 
     document.querySelectorAll('#exp-scope button').forEach(b=>{
@@ -3989,13 +4028,16 @@ $('btn-clear-uploads').onclick=()=>{
         splitVisible(); updatePreview();
       });
     });
-    const facSel=document.getElementById('uploader-factory');
-    if(facSel) facSel.addEventListener('change',updatePreview);
+    const expFac=document.getElementById('exp-factory');
+    if(expFac) expFac.addEventListener('change',updatePreview);
 
     const prep=document.getElementById('exp-prepare');
     if(prep) prep.addEventListener('click',()=>{
-      const fac=document.getElementById('uploader-factory');
+      const fac=document.getElementById('exp-factory');
       if(fac && !fac.value){ toast('Pick an <b>OC Factory</b> first, then press Prepare download.','warn',5000); if(fac) fac.focus(); return; }
+      // Push the builder's chosen factory into the engine's own dropdown before triggering it.
+      const engFac=document.getElementById('uploader-factory');
+      if(engFac && fac){ engFac.value=fac.value; try{ engFac.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){} }
       const r=resolve();
       const target=document.getElementById(r.force||r.btn);
       if(!target){ toast('That download isn\u2019t available for the current data.','warn',5000); return; }
@@ -4004,11 +4046,16 @@ $('btn-clear-uploads').onclick=()=>{
     });
 
     // React to ERP switches so wording/preview stay correct.
-    const _sync=window.__refreshUI;
-    document.querySelectorAll('.erpbtn').forEach(b=>b.addEventListener('click',()=>{ setTimeout(()=>{ splitVisible(); updatePreview(); },60); }));
+    document.querySelectorAll('.erpbtn').forEach(b=>b.addEventListener('click',()=>{ setTimeout(()=>{ splitVisible(); syncFactoryOptions(); },60); }));
+
+    // Keep the builder's factory list in sync with the engine's (which is filled after each run).
+    const engSel=document.getElementById('uploader-factory');
+    if(engSel && window.MutationObserver){
+      new MutationObserver(()=>syncFactoryOptions()).observe(engSel,{childList:true});
+    }
 
     segSel('exp-scope','data-scope',scope); segSel('exp-pack','data-pack',pack);
-    splitVisible(); updatePreview();
+    splitVisible(); syncFactoryOptions(); updatePreview();
   })();
 
   // Initial readiness paint
