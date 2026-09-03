@@ -212,7 +212,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   .progress > div{height:100%;width:0;background:var(--accent);transition:width .2s}
 
   /* Sidebar */
-  .sidebar{align-self:stretch;background:var(--panel);border-right:1px solid var(--line);padding:22px 14px 18px;display:flex;flex-direction:column;gap:14px}
+  .sidebar{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;background:var(--panel);border-right:1px solid var(--line);padding:22px 14px 18px;display:flex;flex-direction:column;gap:14px}
   .brand{display:flex;align-items:center;gap:11px;padding:0 8px 4px}
   .brand-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent-deep));box-shadow:var(--shadow-accent);flex:none;position:relative}
   .brand-mark::after{content:"";position:absolute;inset:8px;border-radius:4px;background:rgba(255,255,255,.75)}
@@ -269,7 +269,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   @media (max-width:1200px){.wrap{padding:24px 28px 96px}}
   /* Containment guards so wide result tables scroll inside their box
      instead of stretching the whole page off-screen. */
-  html,body{max-width:100%;overflow-x:hidden}
+  html,body{max-width:100%}
   .panel,.uploader-box,.view,.exp-options,.recon,#result-tabs,#tab-body{min-width:0;max-width:100%}
   .tablewrap{overflow-x:auto;max-width:100%}
   .tablewrap table{min-width:max-content}
@@ -670,72 +670,68 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   .erp-col.sap .erp-k{color:#1f6b54;}
 
   /* ============================================================
-     Navigation panel — dark (WFX blue tint / SAP green tint)
+     Navigation panel — vivid gradient (WFX blue / SAP green)
      ============================================================ */
   .sidebar{
-    background:linear-gradient(180deg,#101826 0%,#0d1420 55%,#0a1019 100%)!important;
-    border-right:1px solid rgba(255,255,255,.06)!important;
-    box-shadow:1px 0 0 rgba(0,0,0,.25), inset -1px 0 0 rgba(255,255,255,.02);
+    background:linear-gradient(180deg,#1f6fd4 0%,#175bb8 32%,#124a97 66%,#0e3d7e 100%)!important;
+    border-right:none!important;
+    box-shadow:1px 0 0 rgba(0,0,0,.10), inset -1px 0 0 rgba(255,255,255,.04);
     padding-top:0!important;
   }
   body.sap .sidebar{
-    background:linear-gradient(180deg,#0d1a17 0%,#0b1613 55%,#091210 100%)!important;
+    background:linear-gradient(180deg,#1ba07a 0%,#178a68 32%,#127055 66%,#0d5943 100%)!important;
   }
-  /* Brand header band (subtle lighter top strip, tinted by accent) */
+  /* Brand header band (slightly lighter top strip like the reference) */
   .sidebar .brand{
     margin:0 -14px 10px!important;padding:20px 18px 16px!important;
-    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0))!important;
-    border-bottom:1px solid rgba(255,255,255,.07)!important;
+    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0))!important;
+    border-bottom:1px solid rgba(255,255,255,.10)!important;
   }
-  .sidebar .brand-title{color:#eef3fb!important;font-weight:600!important;letter-spacing:-.01em!important;}
+  .sidebar .brand-title{color:#ffffff!important;font-weight:600!important;letter-spacing:-.01em!important;}
   /* ERP switch */
-  .sidebar .erp-switch{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.10)!important;}
+  .sidebar .erp-switch{background:rgba(0,0,0,.28)!important;border-color:rgba(0,0,0,.30)!important;}
   .sidebar .erpbtn{color:rgba(255,255,255,.66)!important;}
-  .sidebar .erpbtn:not(.active):hover{background:rgba(255,255,255,.07)!important;color:#fff!important;}
-  .sidebar .erpbtn.active{color:#fff!important;background:var(--accent)!important;
-    box-shadow:0 2px 8px rgba(0,0,0,.30), inset 0 0 0 1px rgba(255,255,255,.14)!important;}
+  .sidebar .erpbtn:not(.active):hover{background:rgba(0,0,0,.18)!important;color:#fff!important;}
+  .sidebar .erpbtn.active{color:#fff!important;background:rgba(0,0,0,.42)!important;
+    box-shadow:0 1px 3px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.12)!important;}
+    box-shadow:0 1px 3px rgba(0,0,0,.18), inset 0 0 0 1px rgba(255,255,255,.20)!important;}
   /* Section caps with a trailing divider line, like the reference */
   .sidebar .side-cap{
-    color:rgba(255,255,255,.42)!important;font-size:10px!important;font-weight:700!important;
+    color:rgba(255,255,255,.60)!important;font-size:10px!important;font-weight:700!important;
     letter-spacing:.12em!important;text-transform:uppercase;
     display:flex;align-items:center;gap:10px;margin:16px 4px 8px!important;
   }
-  .sidebar .side-cap::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.10);}
+  .sidebar .side-cap::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16);}
   /* Nav buttons */
-  .sidebar .navbtn{color:rgba(255,255,255,.80)!important;border-radius:10px!important;font-weight:500!important;}
-  .sidebar .navbtn .ico{color:rgba(255,255,255,.58)!important;}
-  .sidebar .navbtn:hover{background:rgba(255,255,255,.07)!important;color:#fff!important;}
+  .sidebar .navbtn{color:rgba(255,255,255,.86)!important;border-radius:10px!important;font-weight:500!important;}
+  .sidebar .navbtn .ico{color:rgba(255,255,255,.72)!important;}
+  .sidebar .navbtn:hover{background:rgba(255,255,255,.12)!important;color:#fff!important;}
   .sidebar .navbtn:hover .ico{color:#fff!important;}
   /* Active = filled translucent pill (no left bar) */
   .sidebar .navbtn.active{
-    background:color-mix(in srgb, var(--accent) 26%, transparent)!important;color:#fff!important;
-    box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent)!important;
+    background:rgba(255,255,255,.20)!important;color:#fff!important;
+    box-shadow:0 1px 3px rgba(0,0,0,.16), inset 0 0 0 1px rgba(255,255,255,.22)!important;
   }
   .sidebar .navbtn.active .ico{color:#fff!important;}
-  .sidebar .navbtn.active::before{display:block!important;left:0!important;background:var(--accent)!important;box-shadow:0 0 10px 1px color-mix(in srgb, var(--accent) 70%, transparent)!important;}
+  .sidebar .navbtn.active::before{display:none!important;}
   /* Inline count badge (like the "7" in the reference) */
   .sidebar .navbtn .nav-badge{
     margin-left:auto;flex:none;min-width:20px;height:18px;padding:0 6px;border-radius:99px;
-    background:color-mix(in srgb, var(--accent) 45%, transparent);color:#fff;font-size:10.5px;font-weight:600;
+    background:rgba(255,255,255,.22);color:#fff;font-size:10.5px;font-weight:600;
     display:inline-flex;align-items:center;justify-content:center;line-height:1;
   }
   /* Help footer — filled translucent buttons like the reference */
   .side-help{display:flex;flex-direction:column;gap:8px;margin-top:2px!important;padding-top:0;}
   .sidebar .side-help::before{content:none!important;}
   .sidebar .side-link{
-    color:#fff!important;background:rgba(255,255,255,.06)!important;
-    border:1px solid rgba(255,255,255,.12)!important;border-radius:10px!important;
+    color:#fff!important;background:rgba(255,255,255,.12)!important;
+    border:1px solid rgba(255,255,255,.14)!important;border-radius:10px!important;
     justify-content:center!important;font-weight:500!important;padding:10px 12px!important;
   }
   .sidebar .side-link .ico{color:rgba(255,255,255,.85)!important;flex:none;width:auto;}
   .sidebar .side-link .lbl{flex:none!important;}
-  .sidebar .side-link:hover{background:color-mix(in srgb, var(--accent) 22%, transparent)!important;border-color:color-mix(in srgb, var(--accent) 45%, transparent)!important;color:#fff!important;}
+  .sidebar .side-link:hover{background:rgba(255,255,255,.20)!important;color:#fff!important;}
   .sidebar .side-link:hover .ico{color:#fff!important;}
-  /* Bottom caption like "Runs locally · files stay on your machine" */
-  .sidebar .side-foot-note{
-    margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);
-    color:rgba(255,255,255,.5);font-size:10.5px;line-height:1.4;text-align:center;
-  }
 
   /* ============================================================
      Compact, modern uploader boxes (smaller height, horizontal)
@@ -756,6 +752,11 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   .drop.loaded{border-style:solid!important;border-color:var(--accent)!important;
     background:linear-gradient(180deg,var(--accent-tint),#fff)!important;}
   .drop.loaded::after{content:none!important;}
+  .drop.invalid{border-style:solid!important;border-color:var(--red)!important;
+    background:linear-gradient(180deg,var(--red-soft),#fff)!important;}
+  .drop.invalid .icon{background:var(--red-soft)!important;color:var(--red)!important;}
+  .drop.invalid .icon svg.i{color:var(--red)!important;}
+  .drop.invalid .st{background:var(--red-soft)!important;color:var(--red)!important;border-color:transparent!important;}
   /* Icon = small rounded chip on the left */
   .drop .icon{
     margin:0!important;flex:none;width:38px;height:38px;border-radius:10px;
@@ -815,7 +816,6 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       <button class="side-link" id="btn-take-tour"><span class="ico" data-ic="compass"></span><span class="lbl">Take a tour</span></button>
       <button class="side-link" id="btn-download-guide"><span class="ico" data-ic="book"></span><span class="lbl">Guideline (PDF)</span></button>
     </div>
-    <div class="side-foot-note">Runs locally · files stay on your machine</div>
   </aside>
 
 <div class="wrap">
@@ -1824,6 +1824,50 @@ function bindDrop(dropId,inputId,kind){
   drop.addEventListener('drop',e=>{e.preventDefault(); const fl=e.dataTransfer.files; if(fl.length>1){ alert('Please drop only ONE file here.'); return; } if(fl[0]){ if(kind==='sap') handleSapFile(fl[0],dropId); else handleFile(fl[0],kind,dropId); }});
   input.addEventListener('change',e=>{ if(e.target.files[0]){ if(kind==='sap') handleSapFile(e.target.files[0],dropId); else handleFile(e.target.files[0],kind,dropId); } });
 }
+/* ============================================================
+   UPLOAD VALIDATION — verify the file has the expected headers
+   before the split runs, so a wrong-column file can't silently
+   run against the wrong references.
+   ============================================================ */
+// The header names the engine actually relies on for each file type.
+const REQUIRED_HEADERS = {
+  pot: ['Style','Color Code','Channel','Delivery Group','PO #','Size','Current Qty','Current HOD','Season'],
+  wfx: ['Customer Style Ref','Color Code','Color Name','Country Of Final Destination',
+        'Delivery Buyer Order Ref (VPO)','SOC Order Qty','DOC Order Qty','Size Name',
+        'Order Type','OC Status','OC Factory code','Confirmed Delivery Date to Customer (GAC)',
+        'Summary OC No','Season'],
+  sap: ['Season Code','Old material number','Color Name','Col.Cd.','Country','Package',
+        'Purchase order no. (VPO)','Sales Order','SO Item','Sch. Ln. No.','Order reason',
+        'Sch. Ln Delivery Dat','Size','Sch. Ln. Qty']
+};
+const HEADER_ROW_FOR = { pot:1, wfx:3, sap:1 };
+const FILE_LABEL = { pot:'Customer PO (POT)', wfx:'WFX Shipment Plan', sap:'SAP SO Detail Chart' };
+
+// Normalise a header for tolerant comparison: trim, collapse spaces, lowercase.
+function normHeader(h){ return String(h==null?'':h).replace(/\s+/g,' ').trim().toLowerCase(); }
+
+// Returns {ok, missing:[...]} for a set of actual headers.
+function validateHeaders(kind, actualHeaders){
+  const req = REQUIRED_HEADERS[kind] || [];
+  const have = new Set(actualHeaders.map(normHeader).filter(Boolean));
+  const missing = req.filter(r => !have.has(normHeader(r)));
+  return { ok: missing.length===0, missing, found: have.size };
+}
+
+// Show a clear, blocking validation error on the drop + a toast, and mark it invalid.
+function showValidationError(dropId, kind, missing){
+  const el=$(dropId);
+  if(el){ el.classList.remove('loaded'); el.classList.add('invalid'); }
+  const list = missing.slice(0,8).map(m=>'“'+m+'”').join(', ') + (missing.length>8?(' and '+(missing.length-8)+' more'):'');
+  const msg = '<b>'+FILE_LABEL[kind]+' — wrong or missing columns.</b> This file is missing required column'+(missing.length>1?'s':'')+': '+list+'. '
+    + 'Nothing was loaded. Please upload the correct file with all expected columns (see “Source file formats”), then try again.';
+  if(window.toast) toast(msg,'err',12000);
+  log('load-log', FILE_LABEL[kind]+' rejected — missing columns: '+missing.join(', '),'err');
+  const meta=$('meta-'+kind); if(meta){ meta.innerHTML='<span style="color:var(--red);font-weight:600">Wrong columns — not loaded</span>'; }
+}
+
+function updateReadinessSafe(){ try{ if(window.__refreshUI) window.__refreshUI(); else if(typeof updateReadiness==='function') updateReadiness(); }catch(e){} }
+
 function handleFile(file,kind,dropId){
   const rd=new FileReader();
   rd.onload=ev=>{
@@ -1831,16 +1875,23 @@ function handleFile(file,kind,dropId){
       const wb=XLSX.read(ev.target.result,{type:'array',raw:false});
       const ws=wb.Sheets[wb.SheetNames[0]];
       if(kind==='pot'){
+        const potAoa=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});
+        const potHeaders=(potAoa[0]||[]).map(c=>String(c==null?'':c));
+        const v=validateHeaders('pot', potHeaders);
+        if(!v.ok){ potRows=null; showValidationError(dropId,'pot',v.missing); updateReadinessSafe(); return; }
         potRows=XLSX.utils.sheet_to_json(ws,{defval:'',raw:false});
         $('meta-pot').textContent=file.name+' · '+potRows.length+' rows';
-        $(dropId).classList.add('loaded'); log('load-log','POT loaded: '+potRows.length+' rows','ok');
+        $(dropId).classList.remove('invalid'); $(dropId).classList.add('loaded'); log('load-log','POT loaded: '+potRows.length+' rows','ok');
       } else {
         const aoa=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});
+        const wfxHeaders=(aoa[WFX_HEADER_ROW-1]||[]).map(c=>String(c==null?'':c));
+        const v=validateHeaders('wfx', wfxHeaders);
+        if(!v.ok){ wfxRows=null; showValidationError(dropId,'wfx',v.missing); updateReadinessSafe(); return; }
         wfxHeader=aoa[WFX_HEADER_ROW-1].map(norm);
         wfxRows=[];
         for(let i=WFX_HEADER_ROW;i<aoa.length;i++){ const r=aoa[i]; if(!r||r.every(c=>norm(c)===''))continue; const o={}; wfxHeader.forEach((h,j)=>o[h]=r[j]); wfxRows.push(o); }
         $('meta-wfx').textContent=file.name+' · '+wfxRows.length+' rows';
-        $(dropId).classList.add('loaded'); log('load-log','WFX loaded: '+wfxRows.length+' data rows','ok');
+        $(dropId).classList.remove('invalid'); $(dropId).classList.add('loaded'); log('load-log','WFX loaded: '+wfxRows.length+' data rows','ok');
       }
       maybeReady();
     }catch(err){ log('load-log','Error reading '+kind.toUpperCase()+': '+err.message,'err'); }
@@ -3672,9 +3723,13 @@ function handleSapFile(file,dropId){
     try{
       const wb=XLSX.read(ev.target.result,{type:'array',raw:false});
       const ws=wb.Sheets[wb.SheetNames[0]];
+      const sapAoa=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});
+      const sapHeaders=(sapAoa[0]||[]).map(c=>String(c==null?'':c));
+      const v=validateHeaders('sap', sapHeaders);
+      if(!v.ok){ sapRowsRaw=null; showValidationError(dropId,'sap',v.missing); updateReadinessSafe(); return; }
       sapRowsRaw=XLSX.utils.sheet_to_json(ws,{defval:'',raw:false});
       $('meta-sap').textContent=file.name+' · '+sapRowsRaw.length+' rows';
-      $(dropId).classList.add('loaded'); log('load-log','SAP loaded: '+sapRowsRaw.length+' rows','ok');
+      $(dropId).classList.remove('invalid'); $(dropId).classList.add('loaded'); log('load-log','SAP loaded: '+sapRowsRaw.length+' rows','ok');
       // For SAP we add a passthrough destination index entry per mapped channel so the engine
       // resolves "SAP-<channel>" back to "<channel>" when matching POT.
       maybeReadySap();
